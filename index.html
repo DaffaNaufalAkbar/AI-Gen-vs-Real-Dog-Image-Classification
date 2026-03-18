@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Klasifikasi Gambar</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        #imagePreview { max-width: 300px; margin-top: 20px; display: none; border-radius: 8px; }
+        #result { font-size: 20px; font-weight: bold; margin-top: 20px; color: #333; }
+    </style>
+</head>
+<body>
+
+    <h1>Klasifikasi Gambar dengan ML</h1>
+    
+    <p id="status">Status: Sedang memuat model...</p>
+    
+    <input placeholder="Upload Manuk" type="file" id="imageUpload" accept="image/*" disabled>
+    <br>
+    
+    <img id="imagePreview" alt="Preview Gambar">
+    
+    <div id="result"></div>
+
+</body>
+<script src="srcipt.js"></script>
+</html
