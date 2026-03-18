@@ -42,20 +42,27 @@ async function predict(imgElement) {
   // Mengubah gambar HTML menjadi Tensor
   let tensor = tf.browser
     .fromPixels(imgElement)
-    .resizeNearestNeighbor([150, 150]) // PENTING: Ubah 150x150 sesuai dengan ukuran input model saat Anda melatihnya (misal 150x150)
+    .resizeNearestNeighbor([150, 150]) // Sesuai dengan ukuran input saat training
     .toFloat()
     .expandDims(); // Menambah dimensi batch menjadi [1, 150, 150, 3]
 
-  // PENTING: Lakukan normalisasi jika saat training Anda melakukan rescale (misal dibagi 255)
+  // Normalisasi gambar dibagi 255.0
   tensor = tensor.div(255.0);
 
   // Melakukan prediksi
   const predictions = await model.predict(tensor).data();
 
-  // Mapping label (ganti sesuai label model Anda)
-  const labels = ["Manuk A", "Manuk B", "Manuk C"]; // Edit sesuai label model
-  const maxIdx = predictions.indexOf(Math.max(...predictions));
-  const label = labels[maxIdx] || "Tidak diketahui";
-  const prob = predictions[maxIdx].toFixed(4);
-  resultDiv.innerText = `Prediksi: ${label} (${prob})`;
+  // PERBAIKAN LOGIKA KLASIFIKASI BINER & LABEL
+  const prob = predictions[0]; // Karena biner, ambil nilai probabilitas pertama (indeks 0)
+  let label = "";
+
+  // Mapping mengikuti model IPYNB Anda
+  if (prob > 0.5) {
+      label = "AI Generated Image";
+  } else {
+      label = "Real Image";
+  }
+
+  // Tampilkan hasil probabilitasnya
+  resultDiv.innerText = `Prediksi: ${label} (${prob.toFixed(4)})`;
 }
